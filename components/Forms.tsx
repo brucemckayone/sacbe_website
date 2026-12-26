@@ -6,12 +6,14 @@ function useSend(url: string) {
   const [state, setState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget, body = Object.fromEntries(new FormData(form));
     setState({ busy: true });
-    const body = Object.fromEntries(new FormData(event.currentTarget));
     try {
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const json = await res.json();
       setState(json.ok ? { done: true } : { error: json.error });
+      // the drawings answer to this
+      if (json.ok) form.dispatchEvent(new CustomEvent("joined", { bubbles: true }));
     } catch {
       setState({ error: "We could not reach the site. Please try again." });
     }
@@ -26,7 +28,10 @@ export function SignUp() {
   return (
     <form className="join" onSubmit={send}>
       {done ? (
-        <p className="said" role="status">You are on the list. We will write when the next drop lands.</p>
+        <>
+          <div className="row done"><p className="said" role="status">You are on the list. We will write when the next drop lands.</p></div>
+          <small>A few drops each quarter. You order by email.</small>
+        </>
       ) : (
         <>
           <Trap />

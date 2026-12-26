@@ -1,11 +1,13 @@
 /* Plain <a> links on purpose: each page load starts its drawings fresh. */
 /* eslint-disable @next/next/no-html-link-for-pages */
+import { markPicture, wordPicture } from "@/lib/hero";
+
 export function Header() {
   return (
     <header className="w top">
       <a className="brand" href="/" aria-label="Sacbe Cacao home">
-        <svg className="mark" viewBox="0 8 500 410" aria-hidden="true"><image href="/site/logo.png" width="500" height="500" /></svg>
-        <svg className="word" viewBox="76 424 344 64" aria-hidden="true"><image href="/site/logo.png" width="500" height="500" /></svg>
+        <svg className="mark" viewBox="0 38 500 380" aria-hidden="true" dangerouslySetInnerHTML={{ __html: markPicture() }} />
+        <svg className="word" viewBox="76 424 344 64" aria-hidden="true" dangerouslySetInnerHTML={{ __html: wordPicture() }} />
       </a>
       <nav aria-label="Main">
         <a className="cacao" href="/#jungle-gold">Jungle Gold</a>
