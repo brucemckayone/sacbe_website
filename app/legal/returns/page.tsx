@@ -1,47 +1,48 @@
 import type { Metadata } from "next";
-import { Words } from "@/components/Article";
+import { business } from "@/lib/business";
 
-export const metadata: Metadata = { title: "Return policy" };
+export const metadata: Metadata = { title: "Returns and refunds", description: "How to return Sacbe Cacao, and what we do if something is wrong with your order." };
 
-const markdown = `**Return Policy**
-
-We want you to be completely satisfied with your purchase from our website. In the event that you need to return an item, please carefully review our return policy below.
-
-1. **Eligibility for Returns:**
-   - To be eligible for a return, the item must be unused, in its original packaging, and in the same condition as when you received it.
-   - Perishable items such as cacao should be returned within 14 days from the date of delivery.
-
-2. **Return Process:**
-   - Before initiating a return, please contact our customer support team via email or phone to notify us of your intention to return the item.
-   - Once your return request is approved, you will receive detailed instructions on how to proceed with the return.
-   - Please ensure that the item is securely packaged to prevent damage during transit.
-
-3. **Return Shipping:**
-   - The customer is responsible for covering the shipping costs associated with the return, including any customs or import fees if applicable.
-   - We recommend using a trackable shipping service or purchasing shipping insurance to ensure that the returned item reaches us safely.
-   - If the return is a result of our error or a defective product, we will reimburse you for the return shipping costs.
-
-4. **Refund or Exchange:**
-   - Once the returned item is received and inspected, we will notify you of the approval or rejection of your refund or exchange request.
-   - If approved, we will process the refund to your original payment method within a reasonable timeframe.
-   - In case of an exchange, we will arrange for the replacement item to be shipped to you at no additional cost, subject to availability.
-
-5. **Non-Returnable Items:**
-   - Some items are non-returnable for hygiene and safety reasons, such as opened or used food products. These items will be clearly marked as non-returnable on our website.
-
-6. **Damaged or Defective Items:**
-   - If you receive a damaged or defective item, please contact our customer support team immediately.
-   - We may request photographic evidence or other relevant information to assess the issue.
-   - Depending on the circumstances, we will offer a replacement, refund, or alternative resolution to rectify the situation.
-
-Please note that this return policy is subject to change without prior notice. It is your responsibility to review the policy before making a purchase. If you have any further questions or require clarification, please don't hesitate to reach out to our customer support team.
-`;
+const Email = () => <a href={`mailto:${business.email}`}>{business.email}</a>;
 
 export default function Returns() {
   return (
     <div className="prose">
-      <h1>Return policy</h1>
-      <Words>{markdown.replace("**Return Policy**", "")}</Words>
+      <h1>Returns and refunds</h1>
+      <p className="lead">You order from us by email, and you can sort out a return the same way. Write to <Email />.</p>
+
+      <h2>If you change your mind</h2>
+      <p>You can cancel at any time before we post your cacao, and we will refund you in full.</p>
+      <p>Once it has arrived, you have 14 days to change your mind. You do not need to give a reason.</p>
+      <ol>
+        <li>Email us within 14 days of your parcel arriving.</li>
+        <li>Post the cacao back within 14 days of telling us, with its seal unbroken. We will give you the address. You pay the postage back, and we suggest a tracked service.</li>
+        <li>We refund you within 14 days of getting it back, or of you showing us you have posted it if that is sooner. You get back what you paid for the cacao and our standard delivery, the same way you paid.</li>
+      </ol>
+      <p>Cacao is food, so once the seal on a bag is broken we cannot take it back for a change of mind.</p>
+
+      <h2>If something is wrong</h2>
+      <p>If your cacao arrives damaged, is faulty, or is not what you ordered, tell us as soon as you can. A photo helps. This applies whether or not you have opened it.</p>
+      <p>In the first 30 days you can have a full refund, including delivery. If you would rather have a replacement, we will send one if there is any left from that drop. Either way, we pay the postage.</p>
+      <p>After 30 days you still have rights. Write to us and we will put it right.</p>
+
+      <h2>Wholesale orders</h2>
+      <p>The 14 days to change your mind are for people buying for themselves, not for a business. If something is wrong with a wholesale order, tell us as soon as you can and we will put it right.</p>
+
+      <h2>A form you can use</h2>
+      <p>A short email in your own words is enough. If you would like a form, copy this one:</p>
+      <div className="copy">
+        <p>To Sacbe Cacao, {[business.owner, business.address, business.email].filter(Boolean).join(", ")}:</p>
+        <p>I hereby give notice that I cancel my contract of sale of the following goods:</p>
+        <p>Ordered on / received on:</p>
+        <p>Name:</p>
+        <p>Address:</p>
+        <p>Signature (only if you send this on paper):</p>
+        <p>Date:</p>
+      </div>
+
+      <h2>Your rights in law</h2>
+      <p>Nothing here takes away the rights you have by law. For free advice, visit <a href="https://www.citizensadvice.org.uk/consumer/">Citizens Advice</a>.</p>
     </div>
   );
 }

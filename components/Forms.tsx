@@ -23,6 +23,8 @@ function useSend(url: string) {
 
 const Trap = () => <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />;
 
+const Small = () => <small>A few drops each quarter. You order by email. <a href="/legal/privacy">Privacy</a></small>;
+
 export function SignUp() {
   const { busy, done, error, send } = useSend("/api/subscribe");
   return (
@@ -30,7 +32,7 @@ export function SignUp() {
       {done ? (
         <>
           <div className="row done"><p className="said" role="status">You are on the list. We will write when the next drop lands.</p></div>
-          <small>A few drops each quarter. You order by email.</small>
+          <Small />
         </>
       ) : (
         <>
@@ -39,7 +41,7 @@ export function SignUp() {
             <input name="email" type="email" required autoComplete="email" placeholder="Your email" aria-label="Your email" />
             <button className="btn" disabled={busy}>{busy ? "Adding you…" : "Tell me about the next drop"}</button>
           </div>
-          <small>A few drops each quarter. You order by email.</small>
+          <Small />
           {error && <p className="said" role="alert">{error}</p>}
         </>
       )}
@@ -55,6 +57,7 @@ export function Request({ url, button, thanks, children }: { url: string; button
       <Trap />
       {children}
       <button className="btn" disabled={busy}>{busy ? "Sending…" : button}</button>
+      <small>We only use what you send to answer you. <a href="/legal/privacy">Privacy</a></small>
       {error && <p className="said" role="alert">{error}</p>}
     </form>
   );

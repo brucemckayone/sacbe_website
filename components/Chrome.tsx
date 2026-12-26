@@ -29,6 +29,7 @@ export function Footer() {
         <a href="/facilitators">Facilitators</a>
         <a href="/wholesale">Wholesale</a>
         <a href="/legal/returns">Returns</a>
+        <a href="/legal/privacy">Privacy</a>
         <a href="https://www.instagram.com/sacbe.cacao/">Instagram</a>
       </nav>
     </footer>

@@ -3,9 +3,9 @@ import { db } from "./firebase";
 const API = "https://api.brevo.com/v3";
 const settings = () => ({ key: process.env.BREVO_API_KEY, list: Number(process.env.BREVO_LIST_ID) || null });
 
-async function call(path: string, body?: object) {
+async function call(path: string, body?: object, method = body ? "POST" : "GET") {
   const res = await fetch(API + path, {
-    method: body ? "POST" : "GET",
+    method,
     headers: { "api-key": settings().key ?? "", "Content-Type": "application/json", accept: "application/json" },
     body: body && JSON.stringify(body),
     signal: AbortSignal.timeout(8000),
@@ -13,7 +13,7 @@ async function call(path: string, body?: object) {
   });
   if (!res.ok) {
     const problem = await res.json().catch(() => null);
-    throw new Error(problem?.message ?? `Brevo answered ${res.status}`);
+    throw new Error(problem?.message ?? `Brevo answered ${res.status}`, { cause: res.status });
   }
   return res.status === 204 ? null : res.json();
 }
@@ -27,6 +27,19 @@ export async function addToBrevo(email: string): Promise<boolean> {
     return true;
   } catch (error) {
     console.error("brevo signup failed:", (error as Error).message);
+    return false;
+  }
+}
+
+/** Removes someone from Brevo altogether. True when they are gone, or Brevo was never connected. */
+export async function deleteFromBrevo(email: string): Promise<boolean> {
+  if (!settings().key) return true;
+  try {
+    await call(`/contacts/${encodeURIComponent(email)}`, undefined, "DELETE");
+    return true;
+  } catch (error) {
+    if ((error as Error).cause === 404) return true; // they were not there
+    console.error("brevo delete failed:", (error as Error).message);
     return false;
   }
 }
