@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { sendToBrevo } from "@/lib/brevo";
 import { db } from "@/lib/firebase";
 
 const KEYS = ["name", "bio", "image", "website", "instagram", "facebook", "email", "whatsapp"];
@@ -19,6 +20,11 @@ export async function POST(request: Request) {
   }
   if (text("do") === "dismiss" && requestId) await store.collection("facilitator_requests").doc(requestId).delete();
   if (text("do") === "remove" && text("id")) await store.collection("facilitators").doc(text("id")).delete();
+
+  if (text("do") === "brevo") {
+    const all = await store.collection("mailing_list").orderBy("updatedAt", "desc").limit(500).get();
+    await sendToBrevo(all.docs.filter((d) => !d.data().inBrevo).slice(0, 200).map((d) => ({ id: d.id, email: d.data().email })));
+  }
 
   revalidatePath("/facilitators");
   return NextResponse.redirect(new URL("/admin", request.url), 303);

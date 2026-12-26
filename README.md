@@ -14,8 +14,9 @@ Next.js 16, React 19, TypeScript 7, deployed on Vercel. Node 24.
 | ADMIN_PASSWORD | Opens /admin (any user name). Unset means admin is closed |
 | SMTP_HOST, NO_REPLY_PASSWORD | Email notice of new enquiries |
 | NOTIFY_EMAIL | Optional. Where those notices go |
-| MAILCHIMP_API_KEY, MAILCHIMP_SERVER_PREFIX, MAILCHIMP_AUDIENCE_ID | Optional. Copies sign-ups into Mailchimp |
+| BREVO_API_KEY, BREVO_LIST_ID | Copies sign-ups into a Brevo list. Turn off IP blocking for API keys in Brevo: Vercel's addresses change |
 
-Sign-ups are always saved to the `mailing_list` collection and listed on /admin.
+Sign-ups are always saved to the `mailing_list` collection first, then sent to Brevo. Any that fail are retried after
+the next sign-up, or with the button on /admin, which also shows whether Brevo is connected.
 
 The `typescript` package is the 6 API for the lint tools; `tsc` itself is TypeScript 7.

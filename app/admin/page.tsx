@@ -1,3 +1,4 @@
+import { brevoStatus } from "@/lib/brevo";
 import { db } from "@/lib/firebase";
 
 export const dynamic = "force-dynamic";
@@ -28,9 +29,10 @@ function AddForm({ from }: { from?: Record<string, any> }) {
 }
 
 export default async function Admin() {
-  const [requests, added, enquiries, list] = await Promise.all([
-    read("facilitator_requests", "createdAt"), read("facilitators", "name"), read("wholesale_enquiries", "createdAt"), read("mailing_list", "updatedAt"),
+  const [requests, added, enquiries, list, brevo] = await Promise.all([
+    read("facilitator_requests", "createdAt"), read("facilitators", "name"), read("wholesale_enquiries", "createdAt"), read("mailing_list", "updatedAt"), brevoStatus(),
   ]);
+  const waiting = list.filter((m) => !m.inBrevo).length;
   return (
     <div className="w page admin">
       <h1>Admin</h1>
@@ -57,6 +59,11 @@ export default async function Admin() {
       {enquiries.map((e) => (<details key={e.id}><summary>{e.name} ({e.email})</summary><p>{e.amount}</p><p>{e.message}</p></details>))}
 
       <h2>Mailing list ({list.length})</h2>
+      <p>{brevo.message}</p>
+      {brevo.ready && (waiting > 0
+        ? <form method="post" action="/admin/action"><input type="hidden" name="do" value="brevo" /><p>{waiting} not in Brevo yet.</p><button className="btn">Send them to Brevo</button></form>
+        : <p>Everyone here is in Brevo.</p>)}
+      <p>Send your emails from Brevo, not from this box: people who unsubscribe there still show here.</p>
       <textarea readOnly rows={8} aria-label="Email addresses on the list" defaultValue={list.map((m) => m.email).join("\n")} />
     </div>
   );
