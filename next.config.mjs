@@ -1,32 +1,14 @@
+/** Old addresses lead somewhere sensible instead of a dead end. */
+const moved = [
+  ...["/affiliates", "/facilitator-training", "/newsletter", "/test", "/finish-signin"].map((source) => [source, "/"]),
+  ...["/portal/:path*", "/auth/:path*", "/complete/:path*", "/cancelled/:path*", "/bespoke/:path*"].map((source) => [source, "/"]),
+  ["/products/:path*", "/#jungle-gold"],
+  ["/practioner/:path*", "/facilitators"],
+];
+
 /** @type {import('next').NextConfig} */
-
 const nextConfig = {
-  experimental: {
-    appDir: true,
-  },
-  productionBrowserSourceMaps: true,
-  images: {
-    domains: [
-      "www.thirdeyetribe.co.uk",
-      "picsum.photos",
-      "files.stripe.com",
-      "127.0.0.1",
-      "firebasestorage.googleapis.com",
-      "localhost",
-      "upload.wikimedia.org",
-      "sacbe-ceremonial-cacao.com",
-      "encrypted-tbn0.gstatic.com",
-    ],
-  },
-
-  env: {
-    // STRIPE_SECRET: envConfig.STRIPE_SECRET,
-    NEXT_PUBLIC_STRIPE_PUBLIC: process.env.NEXT_PUBLIC_STRIPE_PUBLIC,
-    NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
-    // STRIPE_WEBHOOK_ENDPOINT: envConfig.STRIPE_WEBHOOK_ENDPOINT,
-    // // MAILCHIMP_SECRET: envConfig.MAILCHIMP_SECRET,
-    // NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
-  },
+  redirects: async () => moved.map(([source, destination]) => ({ source, destination, permanent: false })),
 };
 
 export default nextConfig;
