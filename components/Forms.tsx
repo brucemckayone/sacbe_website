@@ -23,7 +23,7 @@ function useSend(url: string) {
 
 const Trap = () => <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />;
 
-const Small = () => <small>A few drops each quarter. You order by email. <a href="/legal/privacy">Privacy</a></small>;
+const Small = () => <small>Small drops through the year. You order by email. <a href="/legal/privacy">Privacy</a></small>;
 
 export function SignUp() {
   const { busy, done, error, send } = useSend("/api/subscribe");

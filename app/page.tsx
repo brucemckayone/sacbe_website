@@ -107,7 +107,7 @@ export default function Home() {
           <h2>How a drop works</h2>
           <ol className="steps">
             <li><strong>Join the list.</strong> Leave your email. That is the whole sign up.</li>
-            <li><strong>The cacao lands.</strong> A few times a quarter we write to tell you it is here.</li>
+            <li><strong>The cacao lands.</strong> When a new drop is ready, we write to tell you.</li>
             <li><strong>Order by email.</strong> Ask for a single bag, or bulk for your circle. Each drop is small, and when it is gone we wait for the next.</li>
           </ol>
         </div>

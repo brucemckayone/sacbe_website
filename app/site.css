@@ -20,7 +20,7 @@ p{max-width:32rem;text-wrap:pretty}p+p{margin-top:.9rem}a{color:inherit;text-und
 .join .row{display:flex;gap:.4rem;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:5px}
 .join input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);padding:0 1.1rem}.join input:focus{outline:none}
 .join .row:focus-within{box-shadow:0 0 0 4px var(--sun)}
-.join>p{text-wrap:balance}.join small{display:block;margin-top:.7rem;font-size:.86rem}
+.join>p{text-wrap:balance}.join small{display:block;margin-top:.7rem;font-size:.86rem;text-wrap:balance}
 .join .done{min-height:66px;align-items:center;justify-content:center;padding:.3rem 1.8rem}.join .done .said{margin:0;text-align:center;line-height:1.4;text-wrap:balance}
 .said{margin-top:.6rem;font-weight:700}
 @media(max-width:34rem){.join .row{flex-direction:column;background:none;border:0;padding:0}.join .done{min-height:114px;border:2px solid var(--ink);border-radius:57px;background:var(--paper);padding:.6rem 1.6rem}.join input{flex:none;min-height:54px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);text-align:center}}
